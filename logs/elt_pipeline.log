@@ -1,0 +1,55 @@
+2026-12-14 16:29:57 | INFO  | [LOAD RAW] raw.crashes | 795,956 baris x 28 kolom | 383.3 MB | 37.79 dtk
+2026-12-14 16:30:04 | INFO  | [LOAD RAW] raw.weather_json | 12 baris x 3 kolom | 2.3 MB | 7.35 dtk
+2026-12-14 16:30:05 | INFO  | [TRANSFORM SQL] 01_staging_clean.sql     SUCCESS | 0.58 dtk
+2026-12-14 16:30:48 | INFO  | [TRANSFORM SQL] 02_join.sql              SUCCESS | 0.49 dtk
+2026-12-14 16:31:04 | INFO  | [TRANSFORM SQL] 03_features.sql          SUCCESS | 0.51 dtk
+2026-12-14 16:33:19 | INFO  | [TRANSFORM SQL] 04_mart_aggregates.sql   SUCCESS | 91.88 dtk | mart.fact_kecelakaan: 794,956 baris
+2026-12-14 16:33:27 | INFO  | [VALIDASI SQL] 28/28 pemeriksaan PASS | 7.41 dtk
+2026-12-14 16:33:27 | INFO  | ================================================================================
+2026-12-14 16:33:27 | INFO  | ELT PIPELINE DIMULAI | run_id = ELT_20261214_163327 | target: postgresql+psycopg2://neondb_owner:***@ep-proud-dew-bdl8g60b-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+2026-12-14 16:33:28 | INFO  | [EXTRACT_LOAD_SOURCE1] dimulai
+2026-12-14 16:34:52 | INFO  | [LOAD RAW] raw.crashes | 795,956 baris x 28 kolom | 383.3 MB | 83.57 dtk
+2026-12-14 16:34:52 | INFO  | [EXTRACT_LOAD_SOURCE1] selesai 84.11 dtk | memori Python puncak 956 MB
+2026-12-14 16:34:52 | INFO  | [EXTRACT_LOAD_SOURCE2] dimulai
+2026-12-14 16:34:56 | INFO  | [LOAD RAW] raw.weather_json | 12 baris x 3 kolom | 2.3 MB | 3.71 dtk
+2026-12-14 16:34:56 | INFO  | [EXTRACT_LOAD_SOURCE2] selesai 3.93 dtk | memori Python puncak 399 MB
+2026-12-14 16:34:56 | INFO  | [TRANSFORM] dimulai
+2026-12-14 16:34:56 | INFO  | [TRANSFORM SQL] 01_staging_clean.sql     SUCCESS | 0.13 dtk
+2026-12-14 16:34:57 | INFO  | [TRANSFORM SQL] 02_join.sql              SUCCESS | 0.12 dtk
+2026-12-14 16:34:57 | INFO  | [TRANSFORM SQL] 03_features.sql          SUCCESS | 0.13 dtk
+2026-12-14 16:36:34 | INFO  | [TRANSFORM SQL] 04_mart_aggregates.sql   SUCCESS | 97.06 dtk | mart.fact_kecelakaan: 794,956 baris
+2026-12-14 16:36:34 | INFO  | [TRANSFORM] selesai 98.27 dtk | memori Python puncak 399 MB
+2026-12-14 16:36:34 | INFO  | [VALIDASI] dimulai
+2026-12-14 16:36:42 | INFO  | [VALIDASI SQL] 28/28 pemeriksaan PASS | 7.54 dtk
+2026-12-14 16:36:42 | INFO  | [VALIDASI] selesai 7.55 dtk | memori Python puncak 399 MB
+2026-12-14 16:36:42 | INFO  | ELT PIPELINE SELESAI | SUCCESS | 195.3 dtk
+2026-12-14 16:48:23 | INFO  | [LOAD RAW] raw.crashes | 795,956 baris x 28 kolom | 383.3 MB | 46.65 dtk
+2026-12-14 16:48:27 | INFO  | [LOAD RAW] raw.weather_json | 12 baris x 3 kolom | 2.3 MB | 2.94 dtk
+2026-12-14 16:48:27 | INFO  | [TRANSFORM SQL] 01_staging_clean.sql     SUCCESS | 0.14 dtk
+2026-12-14 16:49:04 | INFO  | [TRANSFORM SQL] 02_join.sql              SUCCESS | 0.13 dtk
+2026-12-14 16:49:17 | INFO  | [TRANSFORM SQL] 03_features.sql          SUCCESS | 0.14 dtk
+2026-12-14 16:50:55 | INFO  | [LOAD RAW] raw.crashes | 795,956 baris x 28 kolom | 383.3 MB | 40.45 dtk
+2026-12-14 16:50:57 | INFO  | [LOAD RAW] raw.weather_json | 12 baris x 3 kolom | 2.3 MB | 1.88 dtk
+2026-12-14 16:50:58 | INFO  | [TRANSFORM SQL] 01_staging_clean.sql     SUCCESS | 0.13 dtk
+2026-12-14 16:51:22 | INFO  | [TRANSFORM SQL] 02_join.sql              SUCCESS | 0.13 dtk
+2026-12-14 16:51:34 | INFO  | [TRANSFORM SQL] 03_features.sql          SUCCESS | 0.13 dtk
+2026-12-14 16:53:39 | INFO  | [TRANSFORM SQL] 04_mart_aggregates.sql   SUCCESS | 92.39 dtk | mart.fact_kecelakaan: 794,956 baris
+2026-12-14 16:53:45 | INFO  | [VALIDASI SQL] 28/28 pemeriksaan PASS | 6.11 dtk
+2026-12-14 16:53:46 | INFO  | ================================================================================
+2026-12-14 16:53:46 | INFO  | ELT PIPELINE DIMULAI | run_id = ELT_20261214_165346 | target: postgresql+psycopg2://neondb_owner:***@ep-proud-dew-bdl8g60b.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+2026-12-14 16:53:47 | INFO  | [EXTRACT_LOAD_SOURCE1] dimulai
+2026-12-14 16:54:18 | INFO  | [LOAD RAW] raw.crashes | 795,956 baris x 28 kolom | 383.3 MB | 30.85 dtk
+2026-12-14 16:54:18 | INFO  | [EXTRACT_LOAD_SOURCE1] selesai 31.37 dtk | memori Python puncak 942 MB
+2026-12-14 16:54:18 | INFO  | [EXTRACT_LOAD_SOURCE2] dimulai
+2026-12-14 16:54:21 | INFO  | [LOAD RAW] raw.weather_json | 12 baris x 3 kolom | 2.3 MB | 2.52 dtk
+2026-12-14 16:54:21 | INFO  | [EXTRACT_LOAD_SOURCE2] selesai 2.73 dtk | memori Python puncak 397 MB
+2026-12-14 16:54:21 | INFO  | [TRANSFORM] dimulai
+2026-12-14 16:54:21 | INFO  | [TRANSFORM SQL] 01_staging_clean.sql     SUCCESS | 0.15 dtk
+2026-12-14 16:54:21 | INFO  | [TRANSFORM SQL] 02_join.sql              SUCCESS | 0.12 dtk
+2026-12-14 16:54:21 | INFO  | [TRANSFORM SQL] 03_features.sql          SUCCESS | 0.12 dtk
+2026-12-14 16:55:59 | INFO  | [TRANSFORM SQL] 04_mart_aggregates.sql   SUCCESS | 96.77 dtk | mart.fact_kecelakaan: 794,956 baris
+2026-12-14 16:55:59 | INFO  | [TRANSFORM] selesai 97.97 dtk | memori Python puncak 397 MB
+2026-12-14 16:55:59 | INFO  | [VALIDASI] dimulai
+2026-12-14 16:56:06 | INFO  | [VALIDASI SQL] 28/28 pemeriksaan PASS | 7.09 dtk
+2026-12-14 16:56:06 | INFO  | [VALIDASI] selesai 7.10 dtk | memori Python puncak 397 MB
+2026-12-14 16:56:06 | INFO  | ELT PIPELINE SELESAI | SUCCESS | 140.5 dtk

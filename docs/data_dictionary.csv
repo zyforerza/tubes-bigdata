@@ -1,0 +1,102 @@
+tabel,kolom,tipe,kunci,deskripsi,contoh_nilai,sumber
+dim_tanggal,tanggal_key,INTEGER,PK,kunci tanggal lokal Chicago (YYYYMMDD),20130303,turunan CRASH_DATE
+dim_tanggal,tanggal,TIMESTAMP,,tanggal kejadian (lokal Chicago),2013-03-03 00:00:00,turunan CRASH_DATE
+dim_tanggal,tahun,SMALLINT,,tahun,2013,turunan CRASH_DATE
+dim_tanggal,kuartal,SMALLINT,,kuartal 1-4,1,turunan CRASH_DATE
+dim_tanggal,bulan,SMALLINT,,bulan 1-12,3,turunan CRASH_DATE
+dim_tanggal,nama_bulan,TEXT,,nama bulan,Mar,turunan CRASH_DATE
+dim_tanggal,hari,SMALLINT,,"hari, 0 = Senin ... 6 = Minggu",6,turunan CRASH_DATE
+dim_tanggal,nama_hari,TEXT,,nama hari,Minggu,turunan CRASH_DATE
+dim_tanggal,akhir_pekan,BOOLEAN,,Sabtu/Minggu,True,fitur baru
+dim_tanggal,periode_lengkap,BOOLEAN,,tahun 2018-2023 (semua distrik sudah melapor),False,aturan bisnis
+dim_cuaca,cuaca_key,BIGINT,PK,kunci jam cuaca UTC (YYYYMMDDHH),2013030300,turunan time (API)
+dim_cuaca,waktu_utc,TIMESTAMP,,"jam pengukuran cuaca, UTC",2013-03-03 00:00:00,API: time
+dim_cuaca,suhu_c,DOUBLE PRECISION,,suhu udara 2 m (°C),-5.9,API: temperature_2m
+dim_cuaca,kelembapan_pct,DOUBLE PRECISION,,kelembapan relatif (%),81.0,API: relative_humidity_2m
+dim_cuaca,suhu_terasa_c,DOUBLE PRECISION,,suhu terasa (°C),-10.6,API: apparent_temperature
+dim_cuaca,presipitasi_mm,DOUBLE PRECISION,,presipitasi total (mm),0.0,API: precipitation
+dim_cuaca,hujan_mm,DOUBLE PRECISION,,hujan (mm),0.0,API: rain
+dim_cuaca,salju_cm,DOUBLE PRECISION,,salju (cm),0.0,API: snowfall
+dim_cuaca,kode_cuaca_wmo,SMALLINT,,kode cuaca WMO,0,API: weather_code
+dim_cuaca,kategori_cuaca_api,TEXT,,kategori dari kode WMO,CERAH,turunan weather_code
+dim_cuaca,tutupan_awan_pct,DOUBLE PRECISION,,tutupan awan (%),2.0,API: cloud_cover
+dim_cuaca,tekanan_hpa,DOUBLE PRECISION,,tekanan permukaan laut (hPa),1023.2,API: pressure_msl
+dim_cuaca,kecepatan_angin_kmh,DOUBLE PRECISION,,kecepatan angin 10 m (km/jam),10.7,API: wind_speed_10m
+dim_cuaca,embusan_angin_kmh,DOUBLE PRECISION,,embusan angin 10 m (km/jam),26.3,API: wind_gusts_10m
+dim_cuaca,siang,BOOLEAN,,jam siang hari,False,API: is_day
+dim_cuaca,ada_presipitasi,BOOLEAN,,"presipitasi >= 0,1 mm",False,fitur baru
+dim_cuaca,suhu_beku,BOOLEAN,,suhu <= 0 °C,True,fitur baru
+dim_cuaca,angin_kencang,BOOLEAN,,embusan >= 50 km/jam,False,fitur baru
+dim_cuaca,suhu_norm,DOUBLE PRECISION,,min-max suhu_c,0.3805436337625179,normalisasi
+dim_cuaca,kecepatan_angin_norm,DOUBLE PRECISION,,min-max kecepatan_angin_kmh,0.18641114982578397,normalisasi
+dim_cuaca,suhu_outlier,BOOLEAN,,|z| suhu > 3,False,outlier Z-score
+dim_cuaca,angin_outlier,BOOLEAN,,|z| embusan angin > 3,False,outlier Z-score
+dim_cuaca,cuaca_cerah,SMALLINT,,one-hot kategori_cuaca_api,1,encoding
+dim_cuaca,cuaca_berawan,SMALLINT,,one-hot kategori_cuaca_api,0,encoding
+dim_cuaca,cuaca_kabut,SMALLINT,,one-hot kategori_cuaca_api,0,encoding
+dim_cuaca,cuaca_gerimis,SMALLINT,,one-hot kategori_cuaca_api,0,encoding
+dim_cuaca,cuaca_hujan,SMALLINT,,one-hot kategori_cuaca_api,0,encoding
+dim_cuaca,cuaca_salju,SMALLINT,,one-hot kategori_cuaca_api,0,encoding
+dim_cuaca,cuaca_badai_petir,SMALLINT,,one-hot kategori_cuaca_api,0,encoding
+dim_kondisi,kondisi_key,TEXT,PK,hash MD5 kombinasi 5 kolom kondisi,000f6655237b,label encoding
+dim_kondisi,cuaca_laporan,TEXT,,cuaca menurut polisi,CLEAR,CSV: WEATHER_CONDITION
+dim_kondisi,pencahayaan,TEXT,,kondisi cahaya,DARKNESS,CSV: LIGHTING_CONDITION
+dim_kondisi,permukaan_jalan,TEXT,,kondisi permukaan jalan,DRY,CSV: ROADWAY_SURFACE_COND
+dim_kondisi,cacat_jalan,TEXT,,cacat jalan,NO DEFECTS,CSV: ROAD_DEFECT
+dim_kondisi,alat_pengendali,TEXT,,alat pengendali lalu lintas,OTHER,CSV: TRAFFIC_CONTROL_DEVICE
+dim_kondisi,cuaca_buruk_laporan,BOOLEAN,,polisi mencatat cuaca buruk,False,fitur baru
+dim_kondisi,kondisi_gelap,BOOLEAN,,gelap/fajar/senja,True,fitur baru
+dim_kondisi,jalan_licin,BOOLEAN,,jalan basah/salju/es/pasir,False,fitur baru
+dim_kondisi,ada_cacat_jalan,BOOLEAN,,ada cacat jalan,False,fitur baru
+dim_jenis_kecelakaan,jenis_key,TEXT,PK,hash MD5 kombinasi jenis kecelakaan,0011e11ff478,label encoding
+dim_jenis_kecelakaan,jenis_tabrakan_pertama,TEXT,,jenis tabrakan pertama,REAR END,CSV: FIRST_CRASH_TYPE
+dim_jenis_kecelakaan,tipe_kecelakaan,TEXT,,tipe kecelakaan,INJURY AND / OR TOW DUE TO CRASH,CSV: CRASH_TYPE
+dim_jenis_kecelakaan,tipe_jalur,TEXT,,tipe jalur,"FIVE POINT, OR MORE",CSV: TRAFFICWAY_TYPE
+fact_kecelakaan,crash_record_id,TEXT,PK,ID unik kecelakaan (hash),000013b0123279411e0ec856dae95ab9f0851764,CSV: CRASH_RECORD_ID
+fact_kecelakaan,tanggal_key,INTEGER,FK,kunci tanggal lokal Chicago (YYYYMMDD),20201116,turunan CRASH_DATE
+fact_kecelakaan,cuaca_key,BIGINT,FK,kunci jam cuaca UTC (YYYYMMDDHH),2020111619,turunan time (API)
+fact_kecelakaan,kondisi_key,TEXT,FK,hash MD5 kombinasi 5 kolom kondisi,fc99fd3204c7,label encoding
+fact_kecelakaan,jenis_key,TEXT,FK,hash MD5 kombinasi jenis kecelakaan,9073570d92e2,label encoding
+fact_kecelakaan,waktu_kejadian_utc,TIMESTAMP,,"waktu kejadian, UTC (zona baku)",2020-11-16 19:50:00,CSV: CRASH_DATE
+fact_kecelakaan,waktu_lapor_utc,TIMESTAMP,,"waktu lapor polisi, UTC",2020-11-16 21:53:00,CSV: DATE_POLICE_NOTIFIED
+fact_kecelakaan,waktu_kejadian_lokal,TIMESTAMP,,waktu kejadian lokal Chicago (untuk jam lokal),2020-11-16 13:50:00,CSV: CRASH_DATE
+fact_kecelakaan,waktu_ambigu_dst,BOOLEAN,,jam ambigu saat DST berakhir,False,cleaning C3
+fact_kecelakaan,jam,SMALLINT,,jam lokal 0-23,13,turunan CRASH_DATE
+fact_kecelakaan,periode_waktu,TEXT,,periode hari,SIANG,fitur baru
+fact_kecelakaan,periode_dini_hari,SMALLINT,,one-hot periode_waktu,0,encoding
+fact_kecelakaan,periode_pagi,SMALLINT,,one-hot periode_waktu,0,encoding
+fact_kecelakaan,periode_siang,SMALLINT,,one-hot periode_waktu,1,encoding
+fact_kecelakaan,periode_sore,SMALLINT,,one-hot periode_waktu,0,encoding
+fact_kecelakaan,periode_malam,SMALLINT,,one-hot periode_waktu,0,encoding
+fact_kecelakaan,jam_sibuk,BOOLEAN,,hari kerja 07-09 dan 16-18,False,fitur baru
+fact_kecelakaan,jeda_lapor_jam,DOUBLE PRECISION,,waktu lapor - waktu kejadian (jam),2.05,fitur baru
+fact_kecelakaan,jeda_lapor_jam_cap,DOUBLE PRECISION,,jeda lapor setelah capping IQR,2.0499999999999994,outlier IQR
+fact_kecelakaan,jeda_lapor_outlier,BOOLEAN,,jeda lapor di luar pagar IQR,False,outlier IQR
+fact_kecelakaan,jeda_lapor_norm,DOUBLE PRECISION,,z-score log(1 + jeda_lapor_jam_cap),0.2518670299469872,normalisasi
+fact_kecelakaan,batas_kecepatan,DOUBLE PRECISION,,batas kecepatan (mph),35.0,CSV: POSTED_SPEED_LIMIT
+fact_kecelakaan,batas_kecepatan_imputasi,BOOLEAN,,batas kecepatan hasil imputasi median,False,cleaning C5
+fact_kecelakaan,jumlah_kendaraan,SMALLINT,,jumlah kendaraan,2,CSV: NUM_UNITS
+fact_kecelakaan,jumlah_kendaraan_outlier,BOOLEAN,,|z| jumlah kendaraan > 3,False,outlier Z-score
+fact_kecelakaan,cedera_total,SMALLINT,,total korban luka/meninggal,0,CSV: INJURIES_TOTAL
+fact_kecelakaan,cedera_fatal,SMALLINT,,korban meninggal,0,CSV: INJURIES_FATAL
+fact_kecelakaan,cedera_berat,SMALLINT,,korban luka berat,0,CSV: INJURIES_INCAPACITATING
+fact_kecelakaan,data_cedera_lengkap,BOOLEAN,,data cedera terisi,True,cleaning C5
+fact_kecelakaan,tingkat_keparahan,TEXT,,keparahan 4 kelas,TANPA CEDERA,CSV: MOST_SEVERE_INJURY
+fact_kecelakaan,tingkat_keparahan_kode,SMALLINT,,ordinal 0-3,0,encoding
+fact_kecelakaan,kecelakaan_berat,BOOLEAN,,FATAL atau CEDERA BERAT,False,fitur baru
+fact_kecelakaan,rasio_cedera_per_kendaraan,DOUBLE PRECISION,,cedera_total / jumlah_kendaraan,0.0,fitur baru
+fact_kecelakaan,kategori_kerusakan,TEXT,,kerusakan 3 kelas,SEDANG,CSV: DAMAGE
+fact_kecelakaan,skala_kerusakan,SMALLINT,,ordinal 1-3,2,encoding
+fact_kecelakaan,penyebab_utama,TEXT,,penyebab utama,IMPROPER OVERTAKING/PASSING,CSV: PRIM_CONTRIBUTORY_CAUSE
+fact_kecelakaan,tabrak_lari,BOOLEAN,,tabrak lari,False,CSV: HIT_AND_RUN_I
+fact_kecelakaan,nama_jalan,TEXT,,nama jalan,CALIFORNIA AVE,CSV: STREET_NAME
+fact_kecelakaan,nama_jalan_frekuensi,DOUBLE PRECISION,,porsi kecelakaan di jalan ini,0.010202,frequency encoding
+fact_kecelakaan,arah_jalan,TEXT,,arah jalan,S,CSV: STREET_DIRECTION
+fact_kecelakaan,beat,SMALLINT,,beat polisi,1033,CSV: BEAT_OF_OCCURRENCE
+fact_kecelakaan,latitude,DOUBLE PRECISION,,lintang,41.8445843,CSV: LATITUDE
+fact_kecelakaan,longitude,DOUBLE PRECISION,,bujur,-87.695359843,CSV: LONGITUDE
+fact_kecelakaan,lokasi_tersedia,BOOLEAN,,koordinat valid,True,cleaning C5
+fact_kecelakaan,indikasi_laporan_ganda,BOOLEAN,,kejadian identik beda ID,False,cleaning C2
+fact_kecelakaan,kecelakaan_jalan_30h,INTEGER,,kecelakaan di jalan sama 30 hari sebelumnya,79,fitur baru
+fact_kecelakaan,cuaca_laporan_sesuai,BOOLEAN,,laporan polisi sesuai presipitasi terukur,True,fitur baru (lintas sumber)
+fact_kecelakaan,_source_file,TEXT,,file ekspor asal,batch_01_sd_2022.csv,audit

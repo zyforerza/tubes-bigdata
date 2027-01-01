@@ -1,0 +1,17 @@
+metrik,ETL,ELT,satuan
+Waktu extract,36.7 ± 31.5,0.0 ± 0.0,detik
+Waktu load,137.3 ± 10.8,53.9 ± 11.7,detik
+Waktu transform,89.3 ± 4.7,389.3 ± 18.1,detik
+Waktu validasi,3.5 ± 0.0,36.6 ± 7.5,detik
+Waktu end-to-end,267.0 ± 31.2,480.4 ± 22.4,detik
+Memori puncak Python,"3,487.9 ± 24.6",807.3 ± 2.5,MB
+Memori puncak PostgreSQL,53.1 ± 0.0,223.0 ± 9.1,MB
+Ukuran penyimpanan,549,907,MB
+Kualitas data (aturan PASS),42/42,28/28,PASS/total
+Kesamaan hasil: selisih baris fakta,acuan,+0,baris
+Kesamaan hasil: selisih % kecelakaan berat,acuan,+0.0000,poin %
+Skalabilitas 25% data,64.1,113.1,detik
+Skalabilitas 50% data,122.0,227.9,detik
+Skalabilitas 75% data,177.7,340.7,detik
+Skalabilitas 100% data,267.0,480.4,detik
+Kemudahan perubahan (1 fitur),"2 baris, 1 file","4 baris, 2 file",baris kode

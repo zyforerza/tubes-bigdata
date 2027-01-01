@@ -1,0 +1,22 @@
+tahap,langkah,baris_sebelum,baris_sesudah,terdampak,alasan
+4a,"persiapan: trim, huruf besar, kosong -> NULL",795956,795956,564794,sel kosong di CSV berarti tidak diisi; dijadikan NULL agar bisa ditangani per tipe
+4a,"C3 parse tanggal, buang tanpa kunci",795956,795956,0,tanggal kejadian dan ID adalah kolom kunci; tanpa keduanya baris tidak bisa dipakai
+4a,C1 duplikat crash_record_id,795956,794956,1000,kiriman ulang; simpan waktu lapor terbaru lalu batch terakhir (versi paling mutakhir)
+4a,C3 konversi ke UTC,794956,794956,145,satu zona waktu baku (UTC) untuk join dengan cuaca; jam ambigu DST ditandai
+4a,C2 indikasi laporan ganda,794956,794956,306,ID berbeda tetapi kejadian identik; ditandai karena bisa saja kejadian beruntun yang nyata
+4a,C4 nilai tidak valid -> NULL,794956,794956,7774,"kecepatan di luar 5-70 mph 7,725, koordinat (0,0) 48, jeda negatif 1"
+4a,C5 kategorikal -> 'UNKNOWN',794956,794956,0,"kategori jujur, tidak mengarang kondisi"
+4a,C5 indikator Y/N kosong -> False,794956,794956,546330,sumber hanya mengisi 'Y' saat tabrak lari
+4a,C5 imputasi median per tipe_jalur,794956,794956,7725,batas kecepatan mengikuti jenis jalan; median tahan nilai ekstrem
+4a,C5 cedera & koordinat tetap NULL + flag,794956,794956,7178,mengisi 0 atau rata-rata akan memalsukan jumlah korban dan lokasi
+4a,C1 duplikat jam cuaca,95040,95040,0,satu baris per jam UTC
+4a,C5 missing cuaca,95040,95040,0,numerik: interpolasi waktu; kode: forward fill
+4a,C6 outlier jeda_lapor_jam,794956,794956,103241,"IQR (log1p) batas [0.00, 16.99] jam: capping ke batas -> jeda_lapor_jam_cap"
+4a,C6 outlier jumlah_kendaraan,794956,794956,11502,"Z-score batas [0.7, 3.4]: ditandai, nilai asli dipertahankan"
+4a,C6 outlier suhu_c,794956,794956,87,"Z-score batas [-22.7, 43.0]: ditandai, nilai asli dipertahankan"
+4a,C6 outlier embusan_angin_kmh,794956,794956,647,"Z-score batas [-7.6, 65.0]: ditandai, nilai asli dipertahankan"
+4b,S2 normalisasi,794956,794956,3,"min-max: suhu_c, kecepatan_angin_kmh; z-score: log1p(jeda_lapor_jam_cap)"
+4b,S3 encoding,794956,794956,16,"ordinal: keparahan, kerusakan; one-hot: periode_waktu (5), kategori_cuaca_api (7); frequency: nama_jalan"
+4c,LEFT JOIN kecelakaan-cuaca (jam UTC),794956,794956,0,"794,956 cocok, 0 tanpa cuaca; jumlah baris tetap karena relasi many-to-one"
+4c,fitur baru,794956,794956,12,"waktu, rasio, agregasi 30 hari, cuaca terukur, lintas sumber"
+4b,S4 konsistensi tipe data,794956,794956,101,"ID teks, nominal numerik, tanggal datetime, indikator boolean (kamus SKEMA)"

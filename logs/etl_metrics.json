@@ -1,0 +1,46 @@
+{
+  "run_id": "ETL_20261214_162043",
+  "pipeline": "ETL",
+  "db": "postgresql+psycopg2://neondb_owner:***@ep-divine-lake-aw300pef.c-12.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+  "tahap": {
+    "extract_source1": {
+      "durasi_detik": 11.5,
+      "memori_puncak_mb": 2381.7
+    },
+    "extract_source2": {
+      "durasi_detik": 3.89,
+      "memori_puncak_mb": 2390.6
+    },
+    "transform": {
+      "durasi_detik": 66.15,
+      "memori_puncak_mb": 4185.3
+    },
+    "validasi": {
+      "durasi_detik": 5.76,
+      "memori_puncak_mb": 3285.0
+    },
+    "load": {
+      "durasi_detik": 116.58,
+      "memori_puncak_mb": 3319.5
+    }
+  },
+  "durasi_total_detik": 209.5,
+  "status": "SUCCESS",
+  "memori_puncak_mb": 4185.3,
+  "baris_extract": {
+    "source1": 795956,
+    "source2": 95064
+  },
+  "baris_fact": 794956,
+  "validasi_pass": 42,
+  "validasi_total": 42,
+  "ukuran_tabel_mb": {
+    "dim_tanggal": 0.34,
+    "dim_cuaca": 19.29,
+    "dim_kondisi": 0.61,
+    "dim_jenis_kecelakaan": 0.14,
+    "fact_kecelakaan": 528.8
+  },
+  "ukuran_dw_mb": 549.2,
+  "ukuran_raw_mb": 438.4
+}

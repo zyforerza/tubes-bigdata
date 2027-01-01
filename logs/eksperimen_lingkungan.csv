@@ -1,0 +1,8 @@
+komponen,spesifikasi
+CPU,"Intel(R) Xeon(R) CPU @ 2.20GHz (1 core fisik, 2 logis)"
+RAM,13.6 GB
+Sistem operasi,Linux-6.6.159+-x86_64-with-glibc2.39
+Python,3.13.18
+pandas / numpy,2.2.3 / 2.4.6
+DBMS,PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+Lokasi database,lokal di mesin yang sama: postgresql+psycopg2://postgres:***@localhost:5432

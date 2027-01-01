@@ -1,0 +1,46 @@
+{
+  "run_id": "ELT_20261214_165346",
+  "pipeline": "ELT",
+  "db": "postgresql+psycopg2://neondb_owner:***@ep-proud-dew-bdl8g60b.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+  "tahap": {
+    "extract_load_source1": {
+      "durasi_detik": 31.37,
+      "memori_puncak_mb": 942.0
+    },
+    "extract_load_source2": {
+      "durasi_detik": 2.73,
+      "memori_puncak_mb": 396.6
+    },
+    "transform": {
+      "durasi_detik": 97.97,
+      "memori_puncak_mb": 396.6
+    },
+    "validasi": {
+      "durasi_detik": 7.1,
+      "memori_puncak_mb": 396.6
+    }
+  },
+  "durasi_total_detik": 140.46,
+  "status": "SUCCESS",
+  "memori_puncak_mb": 942.0,
+  "durasi_skrip_sql": {
+    "01_staging_clean.sql": 0.15,
+    "02_join.sql": 0.12,
+    "03_features.sql": 0.12,
+    "04_mart_aggregates.sql": 96.77
+  },
+  "temp_bytes_db_mb": 8422.0,
+  "baris_raw": {
+    "crashes": 795956,
+    "weather_json_file": 12
+  },
+  "baris_fact": 794956,
+  "validasi_pass": 28,
+  "validasi_total": 28,
+  "ukuran_schema_mb": {
+    "meta": 0.1,
+    "mart": 521.1,
+    "raw": 385.6
+  },
+  "ukuran_dw_mb": 906.8
+}

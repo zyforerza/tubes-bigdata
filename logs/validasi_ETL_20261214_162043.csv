@@ -1,0 +1,43 @@
+aturan,pemeriksaan,pelanggaran,status,keterangan
+uniqueness,fact_kecelakaan.crash_record_id unik,0,PASS,
+uniqueness,dim_tanggal.tanggal_key unik,0,PASS,
+uniqueness,dim_cuaca.cuaca_key unik,0,PASS,
+uniqueness,dim_kondisi.kondisi_key unik,0,PASS,
+uniqueness,dim_jenis_kecelakaan.jenis_key unik,0,PASS,
+null,fact.crash_record_id tidak NULL,0,PASS,
+null,fact.tanggal_key tidak NULL,0,PASS,
+null,fact.cuaca_key tidak NULL,0,PASS,
+null,fact.kondisi_key tidak NULL,0,PASS,
+null,fact.jenis_key tidak NULL,0,PASS,
+null,fact.waktu_kejadian_utc tidak NULL,0,PASS,
+null,fact.waktu_lapor_utc tidak NULL,0,PASS,
+null,fact.batas_kecepatan tidak NULL,0,PASS,
+null,fact.tingkat_keparahan tidak NULL,0,PASS,
+null,fact.nama_jalan tidak NULL,0,PASS,
+null,dim_cuaca: 12 variabel cuaca tidak NULL,0,PASS,
+range,koordinat di wilayah Chicago,0,PASS,
+range,batas_kecepatan 5-70 mph,0,PASS,
+range,cedera dan jumlah kendaraan >= 0,0,PASS,
+range,jeda_lapor_jam_cap >= 0,0,PASS,
+range,waktu kejadian dalam periode studi,0,PASS,2013-03-01 s.d. 2024-01-05
+range,"suhu -40..45 C, kelembapan 0..100 %",0,PASS,
+range,"presipitasi, hujan, salju >= 0",0,PASS,
+range,kolom min-max (_norm) di rentang 0..1,0,PASS,
+datatype,dim_tanggal: tipe kolom sesuai SKEMA,0,PASS,
+datatype,dim_cuaca: tipe kolom sesuai SKEMA,0,PASS,
+datatype,dim_kondisi: tipe kolom sesuai SKEMA,0,PASS,
+datatype,dim_jenis_kecelakaan: tipe kolom sesuai SKEMA,0,PASS,
+datatype,fact_kecelakaan: tipe kolom sesuai SKEMA,0,PASS,
+datatype,semua nama kolom snake_case,0,PASS,
+referential integrity,fact.tanggal_key -> tanggal_key,0,PASS,
+referential integrity,fact.cuaca_key -> cuaca_key,0,PASS,
+referential integrity,fact.kondisi_key -> kondisi_key,0,PASS,
+referential integrity,fact.jenis_key -> jenis_key,0,PASS,
+distribusi,proporsi kecelakaan berat (%): sebelum vs sesudah,0,PASS,1.814 -> 1.814 (batas 0.05)
+distribusi,median batas kecepatan (mph): sebelum vs sesudah,0,PASS,30.000 -> 30.000 (batas 0.0)
+distribusi,rata-rata batas kecepatan (mph): sebelum vs sesudah,0,PASS,28.403 -> 28.633 (batas 0.5)
+distribusi,rata-rata jumlah kendaraan: sebelum vs sesudah,0,PASS,2.035 -> 2.035 (batas 0.01)
+distribusi,selisih maks. proporsi kategori cuaca_laporan (poin %): sebelum vs sesudah,0,PASS,0.000 -> 0.000 (batas 0.05)
+distribusi,24 jam dan 7 hari terwakili,0,PASS,
+distribusi,72 bulan 2018-2023 masing-masing >= 1.000 kecelakaan,0,PASS,"min 4,431/bulan"
+distribusi,musiman suhu: rata-rata Juli > Januari + 15 C,0,PASS,"Jan -3.8 C, Jul 22.6 C"
