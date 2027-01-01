@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/source/*
+data/raw/*
+data/processed/*
+data/eksperimen/*
+!data/README.md
+models/
